@@ -1,0 +1,17 @@
+{
+  // Site estático servido pelo Cloudflare Workers (assets only, sem código).
+  // O deploy é feito pelo workflow .github/workflows/cloudflare.yml, que copia
+  // só os ficheiros do site para dist/.
+  "name": "margaridaegoncalo",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Só este domínio. Os registos DNS são geridos pelo Worker.
+  "routes": [
+    { "pattern": "margaridaegoncalo.pt", "custom_domain": true },
+    { "pattern": "www.margaridaegoncalo.pt", "custom_domain": true }
+  ]
+}
