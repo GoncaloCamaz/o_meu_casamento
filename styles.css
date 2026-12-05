@@ -189,9 +189,13 @@ a {
 }
 
 .hero {
-  place-items: center;
+  /* Coluna: conteúdo centrado no espaço livre, botões sempre no fundo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   color: white;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
 }
 
 .hero-bg {
@@ -212,6 +216,12 @@ a {
 .hero-content {
   position: relative;
   max-width: 900px;
+  margin-block: auto;
+}
+
+/* Fases do dia do casamento: título numa linha (tamanho ajustado no JS) */
+h1.one-line {
+  white-space: nowrap;
 }
 
 .eyebrow {
@@ -287,11 +297,34 @@ h3 {
 }
 
 .hero-actions {
+  position: relative;
   margin-top: 34px;
   display: flex;
   justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button.maps {
+  gap: 8px;
+  background: var(--paper);
+  color: var(--logo-green-dark);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.button.maps:hover {
+  background: white;
+  text-decoration: none;
+}
+
+.button.maps svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .button {
@@ -397,78 +430,57 @@ dd {
   max-width: 22em;
 }
 
-.cal-wrap {
-  position: relative;
-  display: inline-block;
-  margin-top: 10px;
+.cal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .cal-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: none;
-  border: 1px solid var(--beige);
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
   border-radius: 999px;
-  padding: 6px 14px;
-  font: inherit;
-  font-size: 0.82rem;
-  color: var(--muted);
-  cursor: pointer;
+  background: var(--logo-green);
+  color: white;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
   transition:
-    border-color 0.2s,
-    color 0.2s;
+    background 0.2s,
+    transform 0.2s;
 }
 
 .cal-btn:hover {
-  border-color: var(--logo-green);
-  color: var(--logo-green);
-}
-.cal-btn svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
-.cal-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  background: var(--paper);
-  border: 1px solid rgba(43, 36, 31, 0.1);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 210px;
-  z-index: 10;
-}
-
-.cal-dropdown[hidden] {
-  display: none;
-}
-
-.cal-dropdown a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  color: var(--ink);
-  transition: background 0.15s;
-}
-
-.cal-dropdown a:hover {
-  background: var(--cream);
+  background: var(--logo-green-dark);
+  color: white;
   text-decoration: none;
 }
-.cal-dropdown a svg {
-  width: 18px;
-  height: 18px;
+
+.cal-btn:active {
+  transform: scale(0.97);
+}
+
+.cal-btn svg {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
+}
+
+.cal-alt {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--beige);
+}
+
+.cal-alt:hover {
+  color: var(--logo-green);
 }
 
 a.map-link {
@@ -674,6 +686,9 @@ dd a:hover {
   .hero-actions,
   .rsvp-actions {
     flex-direction: column;
+  }
+  .hero-actions {
+    align-self: stretch;
   }
   .button {
     width: 100%;

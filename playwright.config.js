@@ -5,7 +5,10 @@ module.exports = defineConfig({
   testDir: "./tests",
   reporter: "list",
   webServer: {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1",
+    // Servidor estático do Python com fila de ligações maior: a predefinida (5)
+    // às vezes recusa ligações com vários workers de teste em paralelo
+    command:
+      "python3 -c \"import http.server as h; h.ThreadingHTTPServer.request_queue_size = 128; h.test(HandlerClass=h.SimpleHTTPRequestHandler, ServerClass=h.ThreadingHTTPServer, port=4173, bind='127.0.0.1')\"",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
     stderr: "ignore",
