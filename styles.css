@@ -299,6 +299,9 @@ h3 {
 .hero-actions {
   position: relative;
   margin-top: 34px;
+  /* Entra ao carregar, não com o scroll: está no fundo do ecrã e, com
+     animation-timeline: view(), ficava meio transparente até se fazer scroll */
+  animation: rise 0.8s 0.15s ease both;
   display: flex;
   justify-content: center;
   gap: 14px;
