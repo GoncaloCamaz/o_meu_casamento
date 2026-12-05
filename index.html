@@ -95,9 +95,30 @@
               <span id="cd-seconds">00</span><small>seg</small>
             </div>
           </div>
-          <div class="hero-actions">
-            <a href="#dia" class="button ghost">Ver detalhes</a>
-          </div>
+        </div>
+        <div class="hero-actions reveal">
+          <!-- Só aparece no dia, depois da missa (ver updateCountdown) -->
+          <a
+            href="https://maps.app.goo.gl/mL2W3tCUojaGLaTL8"
+            id="heroMaps"
+            class="button maps"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"
+              />
+            </svg>
+            Ir para a Quinta
+          </a>
+          <a href="#dia" class="button ghost">Ver detalhes</a>
         </div>
       </section>
 
@@ -179,74 +200,35 @@
               <dt>Quando</dt>
               <dd>
                 Sábado, 3 de julho de 2027
-                <div class="cal-wrap">
-                  <button class="cal-btn" id="calBtn" aria-expanded="false">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="4" width="18" height="18" rx="2" />
-                      <line x1="16" y1="2" x2="16" y2="6" />
-                      <line x1="8" y1="2" x2="8" y2="6" />
-                      <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
-                    Guardar no calendário
-                  </button>
-                  <div class="cal-dropdown" id="calDropdown" hidden>
-                    <a
-                      href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+Margarida+%26+Gon%C3%A7alo&dates=20270703T120000Z%2F20270704T020000Z&details=Cerim%C3%B3nia+%C3%A0s+13h00+na+Igreja+do+Senhor+Bom+Jesus+de+F%C3%A3o.+Celebra%C3%A7%C3%A3o+na+Quinta+Casal+Camaz%2C+Vila+do+Conde.&location=Quinta+Casal+Camaz%2C+Vila+do+Conde"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fill="#4285F4"
-                          d="M21.8 10.2H21V10h-9v4h5.7C16.9 16.4 15 17.5 13 17.9v3.1h3.5c2.1-1.9 3.5-4.7 3.5-7.9 0-.6-.1-1.3-.2-1.9z"
-                        />
-                        <path
-                          fill="#34A853"
-                          d="M4.3 14.4l-3.5 2.7C2.1 19.9 5.3 22 9 22c2.4 0 4.6-.8 6.2-2.1l-3.5-3.1c-.9.6-2 1-3.2 1-2.5 0-4.7-1.7-5.4-4z"
-                        />
-                        <path
-                          fill="#FBBC05"
-                          d="M3.5 7C3.2 7.8 3 8.6 3 9.5c0 .9.2 1.7.5 2.5l3.5-2.7c-.2-.5-.3-1.1-.3-1.8 0-.7.1-1.3.3-1.8L3.5 7z"
-                        />
-                        <path
-                          fill="#EA4335"
-                          d="M9 4.5c1.4 0 2.7.5 3.7 1.4l2.7-2.7C13.6 1.7 11.4.7 9 .7 5.3.7 2.1 2.9.8 6.1L4.3 8.8C5 6.4 7.3 4.5 9 4.5z"
-                        />
-                      </svg>
-                      Google Calendar
-                    </a>
-                    <a href="#" id="icsLink">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="3" y="4" width="18" height="18" rx="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      Apple / Outlook (.ics)
-                    </a>
-                  </div>
+                <div class="cal-actions">
+                  <!-- Por defeito: Apple/Outlook (.ics). O script troca para
+                       Google Calendar em Android/Windows/Linux. -->
+                  <a class="cal-btn" id="calPrimary" href="casamento.ics">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                    Guardar a data
+                  </a>
+                  <a
+                    class="cal-alt"
+                    id="calAlt"
+                    href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+Margarida+%26+Gon%C3%A7alo&dates=20270703T120000Z%2F20270704T020000Z&details=Cerim%C3%B3nia+%C3%A0s+13h00+na+Igreja+do+Senhor+Bom+Jesus+de+F%C3%A3o.+Celebra%C3%A7%C3%A3o+na+Quinta+Casal+Camaz%2C+Vila+do+Conde.&location=Quinta+Casal+Camaz%2C+Vila+do+Conde"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >ou adicionar ao Google Calendar</a
+                  >
                 </div>
               </dd>
             </div>
@@ -398,13 +380,39 @@
       const countdown = document.getElementById("countdown");
       const heroTitle = document.getElementById("heroTitle");
       const heroSubtitle = document.getElementById("heroSubtitle");
+      const heroMaps = document.getElementById("heroMaps");
+      const hero = document.querySelector(".hero");
       let countdownTimer;
 
-      function setHero(title, subtitle) {
+      // Nas fases do dia o título fica numa linha só: encolhe a letra até
+      // caber na largura disponível (nunca fica maior do que o normal).
+      function fitTitle() {
+        if (!heroTitle.classList.contains("one-line")) return;
+        heroTitle.style.fontSize = "";
+        const style = getComputedStyle(hero);
+        const available =
+          hero.clientWidth -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight);
+        const needed = heroTitle.scrollWidth;
+        if (needed > available) {
+          const size = parseFloat(getComputedStyle(heroTitle).fontSize);
+          heroTitle.style.fontSize = `${Math.floor((size * available) / needed) - 1}px`;
+        }
+      }
+      window.addEventListener("resize", fitTitle);
+      document.fonts?.ready.then(fitTitle);
+
+      function setHero(title, subtitle, { maps = false } = {}) {
         countdown.style.display = "none";
-        if (heroTitle.textContent !== title) heroTitle.textContent = title;
+        heroMaps.hidden = !maps;
+        heroTitle.classList.add("one-line");
         if (heroSubtitle.textContent !== subtitle)
           heroSubtitle.textContent = subtitle;
+        if (heroTitle.textContent !== title) {
+          heroTitle.textContent = title;
+          fitTitle();
+        }
       }
 
       function updateCountdown() {
@@ -424,6 +432,7 @@
           setHero(
             "Já casámos!!",
             "Agora siga para a festa! O padre já fez a parte dele, agora é a vez do DJ 🥂🕺",
+            { maps: true },
           );
           return;
         }
@@ -471,45 +480,22 @@
       document.getElementById("whatsappMargarida").href =
         whatsappLink("298611064");
 
-      const calBtn = document.getElementById("calBtn");
-      const calDropdown = document.getElementById("calDropdown");
-
-      calBtn.addEventListener("click", () => {
-        const open = !calDropdown.hidden;
-        calDropdown.hidden = open;
-        calBtn.setAttribute("aria-expanded", !open);
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!calBtn.contains(e.target) && !calDropdown.contains(e.target)) {
-          calDropdown.hidden = true;
-          calBtn.setAttribute("aria-expanded", false);
-        }
-      });
-
-      document.getElementById("icsLink").addEventListener("click", (e) => {
-        e.preventDefault();
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//Casamento GM//PT",
-          "BEGIN:VEVENT",
-          "DTSTART:20270703T120000Z",
-          "DTEND:20270704T020000Z",
-          "SUMMARY:Casamento Margarida & Gonçalo",
-          "DESCRIPTION:Cerimónia às 13h00 na Igreja do Senhor Bom Jesus de Fão.\\nCelebração na Quinta Casal Camaz\\, Vila do Conde.",
-          "LOCATION:Quinta Casal Camaz\\, Vila do Conde",
-          "END:VEVENT",
-          "END:VCALENDAR",
-        ].join("\r\n");
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "casamento-goncalo-margarida.ics";
-        a.click();
-        URL.revokeObjectURL(url);
-      });
+      // Calendário: um toque só. Apple (iPhone, iPad, Mac) abre o .ics no
+      // Calendário; os restantes vão para o Google Calendar.
+      (function setupCalendar() {
+        const primary = document.getElementById("calPrimary");
+        const alt = document.getElementById("calAlt");
+        const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+        if (isApple) return;
+        const icsHref = primary.getAttribute("href");
+        primary.href = alt.href;
+        primary.target = "_blank";
+        primary.rel = "noopener noreferrer";
+        alt.href = icsHref;
+        alt.removeAttribute("target");
+        alt.removeAttribute("rel");
+        alt.textContent = "ou descarregar para Apple / Outlook";
+      })();
 
       const menuBtn = document.getElementById("menuBtn");
       const mobileNav = document.getElementById("mobileNav");

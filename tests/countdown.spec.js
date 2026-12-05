@@ -32,6 +32,23 @@ async function esperarFase(page, fase) {
     await expect(page.locator("#countdown")).toBeVisible();
   } else {
     await expect(page.locator("#countdown")).toBeHidden();
+    // No dia, o título cabe numa linha e não sai do ecrã
+    await page.evaluate(() => document.fonts.ready);
+    const titulo = await page.locator("#heroTitle").evaluate((h) => {
+      const r = h.getBoundingClientRect();
+      const linha = parseFloat(getComputedStyle(h).lineHeight);
+      return { linhas: Math.round(r.height / linha), dentro: r.left >= 0 && r.right <= innerWidth };
+    });
+    expect(titulo).toEqual({ linhas: 1, dentro: true });
+  }
+
+  // Botão para a Quinta só depois da missa, no próprio dia
+  const maps = page.locator("#heroMaps");
+  if (fase === "festa") {
+    await expect(maps).toBeVisible();
+    await expect(maps).toHaveAttribute("href", /^https:\/\/maps\.app\.goo\.gl\//);
+  } else {
+    await expect(maps).toBeHidden();
   }
 }
 
@@ -105,10 +122,12 @@ test("depois do casamento, WhatsApp e calendário continuam a funcionar", async 
     /^https:\/\/wa\.me\/351\d{9}\?text=/,
   );
 
-  const calBtn = page.locator("#calBtn");
-  await calBtn.scrollIntoViewIfNeeded();
-  await calBtn.click();
-  await expect(page.locator("#calDropdown")).toBeVisible();
+  // Os dois projetos de teste usam browsers não-Apple: o script do calendário
+  // tem de ter corrido e trocado o botão para o Google Calendar
+  await expect(page.locator("#calPrimary")).toHaveAttribute(
+    "href",
+    /^https:\/\/calendar\.google\.com\//,
+  );
 
   expect(erros).toEqual([]);
 });

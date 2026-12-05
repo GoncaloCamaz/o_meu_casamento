@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Casamento Margarida e Goncalo//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casamento-margarida-goncalo-20270703@margaridaegoncalo.pt
+DTSTAMP:20261120T000000Z
+DTSTART:20270703T120000Z
+DTEND:20270704T020000Z
+SUMMARY:Casamento Margarida & Gonçalo
+DESCRIPTION:Cerimónia às 13h00 na Igreja do Senhor Bom Jesus de Fão.\nCe
+ lebração na Quinta Casal Camaz\, Vila do Conde.\nhttps://margaridaegonca
+ lo.pt/
+LOCATION:Quinta Casal Camaz\, Vila do Conde
+URL:https://margaridaegoncalo.pt/
+END:VEVENT
+END:VCALENDAR
