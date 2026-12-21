@@ -35,7 +35,10 @@ async function esperarFase(page, fase) {
     // No dia, o título cabe numa linha e não sai do ecrã
     await page.evaluate(() => document.fonts.ready);
     const titulo = await page.locator("#heroTitle").evaluate((h) => {
-      const r = h.getBoundingClientRect();
+      // Mede o texto em si (não a caixa do h1, que pode ser mais estreita do que o texto)
+      const range = document.createRange();
+      range.selectNodeContents(h);
+      const r = range.getBoundingClientRect();
       const linha = parseFloat(getComputedStyle(h).lineHeight);
       return { linhas: Math.round(r.height / linha), dentro: r.left >= 0 && r.right <= innerWidth };
     });
@@ -49,6 +52,15 @@ async function esperarFase(page, fase) {
     await expect(maps).toHaveAttribute("href", /^https:\/\/maps\.app\.goo\.gl\//);
   } else {
     await expect(maps).toBeHidden();
+  }
+
+  // Botão para a página dos convidados (mesa) também só depois da missa
+  const mesa = page.locator("#heroTable");
+  if (fase === "festa") {
+    await expect(mesa).toBeVisible();
+    await expect(mesa).toHaveAttribute("href", /^https:\/\/planner\.quintacasalcamaz\.pt\/m\//);
+  } else {
+    await expect(mesa).toBeHidden();
   }
 }
 
@@ -131,3 +143,29 @@ test("depois do casamento, WhatsApp e calendário continuam a funcionar", async 
 
   expect(erros).toEqual([]);
 });
+
+// Ecrãs largos: o título numa linha tem de ficar centrado e dentro do ecrã
+for (const largura of [1440, 1920]) {
+  test.describe(`ecrã com ${largura}px`, () => {
+    test.use({ viewport: { width: largura, height: 900 } });
+    for (const [fase, hora] of [
+      ["missa", "13:30:00"],
+      ["festa", "16:00:00"],
+    ]) {
+      test(`${fase}: o título cabe e fica centrado`, async ({ page }) => {
+        await abrirEm(page, lisboa(hora));
+        await expect(page.locator("#heroTitle")).toHaveText(FASES[fase].titulo);
+        await page.evaluate(() => document.fonts.ready);
+        const { esquerda, direita } = await page.locator("#heroTitle").evaluate((h) => {
+          const range = document.createRange();
+          range.selectNodeContents(h);
+          const r = range.getBoundingClientRect();
+          return { esquerda: r.left, direita: innerWidth - r.right };
+        });
+        expect(esquerda).toBeGreaterThanOrEqual(0);
+        expect(direita).toBeGreaterThanOrEqual(0);
+        expect(Math.abs(esquerda - direita)).toBeLessThan(4);
+      });
+    }
+  });
+}
