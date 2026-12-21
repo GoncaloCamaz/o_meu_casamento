@@ -99,6 +99,33 @@
         <div class="hero-actions">
           <!-- Só aparece no dia, depois da missa (ver updateCountdown) -->
           <a
+            href="https://planner.quintacasalcamaz.pt/m/tZ9HSufD6t5c"
+            id="heroTable"
+            class="button maps"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="3.5" r="1.5" />
+              <circle cx="12" cy="20.5" r="1.5" />
+              <circle cx="3.5" cy="12" r="1.5" />
+              <circle cx="20.5" cy="12" r="1.5" />
+            </svg>
+            Encontrar a minha mesa
+          </a>
+          <!-- Só aparece no dia, depois da missa (ver updateCountdown) -->
+          <a
             href="https://maps.app.goo.gl/mL2W3tCUojaGLaTL8"
             id="heroMaps"
             class="button maps"
@@ -381,6 +408,7 @@
       const heroTitle = document.getElementById("heroTitle");
       const heroSubtitle = document.getElementById("heroSubtitle");
       const heroMaps = document.getElementById("heroMaps");
+      const heroTable = document.getElementById("heroTable");
       const hero = document.querySelector(".hero");
       let countdownTimer;
 
@@ -403,9 +431,10 @@
       window.addEventListener("resize", fitTitle);
       document.fonts?.ready.then(fitTitle);
 
-      function setHero(title, subtitle, { maps = false } = {}) {
+      function setHero(title, subtitle, { maps = false, table = false } = {}) {
         countdown.style.display = "none";
         heroMaps.hidden = !maps;
+        heroTable.hidden = !table;
         heroTitle.classList.add("one-line");
         if (heroSubtitle.textContent !== subtitle)
           heroSubtitle.textContent = subtitle;
@@ -432,7 +461,7 @@
           setHero(
             "Já casámos!!",
             "Agora siga para a festa! O padre já fez a parte dele, agora é a vez do DJ 🥂🕺",
-            { maps: true },
+            { maps: true, table: true },
           );
           return;
         }

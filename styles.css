@@ -223,6 +223,12 @@ a {
 h1.one-line {
   white-space: nowrap;
 }
+/* Sem o limite de 900px: o título numa linha centra-se na largura do hero
+   e o fitTitle encolhe-o até caber (senão transbordava só para a direita) */
+.hero-content:has(> h1.one-line) {
+  max-width: none;
+  width: 100%;
+}
 
 .eyebrow {
   text-transform: uppercase;
