@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Margarida & Gonçalo</title>
+    <link rel="alternate" hreflang="pt-PT" href="https://margaridaegoncalo.pt/" />
+    <link rel="alternate" hreflang="en" href="https://margaridaegoncalo.pt/en/" />
+    <link
+      rel="icon"
+      href="../images/favicon-32x32.png?v=6"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="../images/favicon-16x16.png?v=6"
+      sizes="16x16"
+      type="image/png"
+    />
+    <link rel="icon" href="../images/favicon.ico?v=6" sizes="any" />
+    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=6" />
+    <!-- Versão inglesa: o texto é traduzido, o resto é igual a ../index.html -->
+    <!-- A foto do topo é um background do CSS: sem isto só é pedida no fim -->
+    <link
+      rel="preload"
+      as="image"
+      href="../images/noivos/foto.webp"
+      fetchpriority="high"
+    />
+    <script>
+      window.addEventListener("pagereveal", (e) => {
+        if (e.viewTransition)
+          document.documentElement.classList.add("via-transition");
+      });
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        aria-label="Open menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Main menu">
+      <button
+        class="mobile-nav-close"
+        id="mobileNavClose"
+        aria-label="Close menu"
+      >
+        &times;
+      </button>
+      <a href="#historia">Our Story</a>
+      <a href="#dia">The Day</a>
+      <a href="#programa">Schedule</a>
+      <a href="#rsvp">RSVP</a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <a href="../" hreflang="pt-PT" lang="pt-PT" aria-label="Versão em português">PT</a>
+        <span aria-current="true">EN</span>
+      </div>
+    </nav>
+
+    <main id="hero">
+      <section class="hero section-panel">
+        <div class="hero-bg"></div>
+        <div class="hero-content reveal">
+          <p class="eyebrow">03 July 2027</p>
+          <h1 id="heroTitle">We're Getting Married!</h1>
+          <p class="subtitle" id="heroSubtitle">
+            And we would love for you to celebrate this day with us!
+          </p>
+          <div
+            class="countdown"
+            id="countdown"
+            role="timer"
+            aria-label="Countdown to the wedding"
+          >
+            <div class="countdown-unit">
+              <span id="cd-days">00</span><small>days</small>
+            </div>
+            <div class="countdown-unit">
+              <span id="cd-hours">00</span><small>hours</small>
+            </div>
+            <div class="countdown-unit">
+              <span id="cd-minutes">00</span><small>min</small>
+            </div>
+            <div class="countdown-unit">
+              <span id="cd-seconds">00</span><small>sec</small>
+            </div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <!-- Só aparece no dia, depois da missa (ver updateCountdown) -->
+          <a
+            href="https://planner.quintacasalcamaz.pt/m/tZ9HSufD6t5c"
+            id="heroTable"
+            class="button maps"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="3.5" r="1.5" />
+              <circle cx="12" cy="20.5" r="1.5" />
+              <circle cx="3.5" cy="12" r="1.5" />
+              <circle cx="20.5" cy="12" r="1.5" />
+            </svg>
+            Find my table
+          </a>
+          <!-- Só aparece no dia, depois da missa (ver updateCountdown) -->
+          <a
+            href="https://maps.app.goo.gl/mL2W3tCUojaGLaTL8"
+            id="heroMaps"
+            class="button maps"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"
+              />
+            </svg>
+            Go to the Quinta
+          </a>
+          <a href="#dia" class="button ghost">See details</a>
+        </div>
+      </section>
+
+      <section id="historia" class="story section-panel">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Our story</p>
+          <h2>It all started with a toast!</h2>
+          <p>
+            Some moments go unnoticed. Others change our lives
+            forever.
+          </p>
+          <p>Ours happened at a university class dinner.</p>
+          <p>
+            Amid the chaos, the laughter and the clinking glasses, there was
+            a toast. A gesture so simple that nobody paid it any attention… but
+            it ended up changing everything.
+          </p>
+          <p>That was where our story began.</p>
+          <p>
+            Then came the first conversations, the first trips, shared dreams,
+            challenges overcome and thousands of moments that turned that
+            tiny instant into the greatest adventure of our lives.
+          </p>
+          <p>
+            Today we raise our glasses once again. But this time, not to
+            toast to chance.
+          </p>
+          <p>
+            We toast to love, to the path we have built together and to the "yes"
+            we have dreamt of for so long.
+          </p>
+          <p>And we couldn't imagine doing it without you.</p>
+        </div>
+        <div class="story-grid reveal delay">
+          <article>
+            <span>2019</span>
+            <h3>The first "yes"</h3>
+            <p>A coffee, a few nerves and the start of a beautiful story.</p>
+          </article>
+          <article>
+            <span>2024</span>
+            <h3>The house keys</h3>
+            <p>
+              We bought our first home... and a project full of dreams.
+            </p>
+          </article>
+          <article>
+            <span>2025</span>
+            <h3>She said "yes"</h3>
+            <p>
+              Rome was the stage for a question whose answer was already in her heart.
+            </p>
+          </article>
+          <article>
+            <span>2026</span>
+            <h3>Our little nest</h3>
+            <p>
+              We found out that living together is even better than we imagined.
+            </p>
+          </article>
+          <article>
+            <span>2027</span>
+            <h3>The big toast</h3>
+            <p>
+              Now all that's left is to celebrate the most beautiful chapter of our
+              story with you.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="dia" class="details section-panel">
+        <div class="details-card reveal">
+          <p class="eyebrow">The day</p>
+          <h2>03 · 07 · 2027</h2>
+          <dl>
+            <div>
+              <dt>When</dt>
+              <dd>
+                Saturday, 3 July 2027
+                <div class="cal-actions">
+                  <!-- Por defeito: Apple/Outlook (.ics). O script troca para
+                       Google Calendar em Android/Windows/Linux. -->
+                  <a class="cal-btn" id="calPrimary" href="wedding.ics">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                    Save the date
+                  </a>
+                  <a
+                    class="cal-alt"
+                    id="calAlt"
+                    href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Margarida+%26+Gon%C3%A7alo%27s+Wedding&dates=20270703T120000Z%2F20270704T020000Z&details=Ceremony+at+1%3A00+pm+at+Igreja+do+Senhor+Bom+Jesus+de+F%C3%A3o.+Celebration+at+Quinta+Casal+Camaz%2C+Vila+do+Conde.&location=Quinta+Casal+Camaz%2C+Vila+do+Conde"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >or add to Google Calendar</a
+                  >
+                </div>
+              </dd>
+            </div>
+            <div>
+              <dt>Dress code</dt>
+              <dd>
+                Formal
+                <p class="dress-note">White is reserved for the bride</p>
+              </dd>
+            </div>
+            <div>
+              <dt>Ceremony</dt>
+              <dd>
+                <a
+                  href="https://maps.app.goo.gl/DqJ7PdyzxCPEpc4A7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-link"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                    />
+                  </svg>
+                  Igreja do Senhor Bom Jesus de Fão
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Celebration</dt>
+              <dd>
+                <a
+                  href="https://maps.app.goo.gl/mL2W3tCUojaGLaTL8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-link"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                    />
+                  </svg>
+                  Quinta Casal Camaz, Vila do Conde
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div class="floating-photo reveal delay">
+          <img src="../images/quinta/engenho.webp" alt="Quinta Casal Camaz" />
+        </div>
+      </section>
+
+      <section id="programa" class="schedule section-panel">
+        <div class="floating-photo reveal delay">
+          <img
+            src="../images/quinta/foto_flores_1.jpeg"
+            alt="Quinta Casal Camaz"
+          />
+        </div>
+        <div class="schedule-content">
+          <div class="section-copy reveal">
+            <p class="eyebrow">Schedule</p>
+            <h2>A day to celebrate, eat and dance.</h2>
+          </div>
+          <div class="timeline reveal delay">
+            <div><strong>13:00</strong><span>Church ceremony</span></div>
+            <div><strong>15:30</strong><span>Reception at the Quinta</span></div>
+            <div><strong>19:00</strong><span>Dinner</span></div>
+            <div>
+              <strong>22:30</strong
+              ><span>Party, cake cutting and dance floor mode</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rsvp" class="rsvp section-panel">
+        <div class="rsvp-card reveal">
+          <p class="eyebrow">RSVP</p>
+          <h2>Please reply by 1 May 2027</h2>
+          <p class="rsvp-note">
+            Any dietary restrictions or allergies? Let us know in your
+            message too.
+          </p>
+          <div class="rsvp-actions">
+            <a
+              href="#"
+              id="whatsappMargarida"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button whatsapp"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.25 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"
+                />
+              </svg>
+              RSVP to Margarida
+            </a>
+            <a
+              href="#"
+              id="whatsappGoncalo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button whatsapp"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.21-8.25 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"
+                />
+              </svg>
+              RSVP to Gonçalo
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../script.js?v=2"></script>
+  </body>
+</html>

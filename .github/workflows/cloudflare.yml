@@ -34,7 +34,7 @@ jobs:
       - name: Preparar site
         run: |
           mkdir dist
-          cp -r index.html styles.css invite.css casamento.ics invite images dist/
+          cp -r index.html styles.css script.js invite.css invite.js casamento.ics invite en images dist/
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:

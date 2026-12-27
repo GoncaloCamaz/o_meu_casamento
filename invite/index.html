@@ -11,73 +11,29 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="../invite.css" />
+	<link rel="stylesheet" href="../invite.css?v=2" />
 </head>
 <body>
 	<div class="envelope-clip" id="envelopeClip" role="button" tabindex="0" aria-label="Abrir convite de casamento">
 		<div class="envelope-shape">
+			<div class="back"></div>
+			<div class="card" aria-hidden="true">
+				<p class="card-names">Margarida &amp; Gonçalo</p>
+				<p class="card-line">vamos casar!</p>
+				<p class="card-date">03 · 07 · 2027</p>
+			</div>
+			<div class="sides"></div>
 			<div class="pocket"></div>
-			<div class="flap"></div>
+			<div class="flap"><div class="flap-face"></div></div>
+			<div class="seal">
+				<img src="../images/logo.webp" alt="Margarida e Gonçalo" width="132" height="160" />
+			</div>
+			<div class="sheen" aria-hidden="true"></div>
 		</div>
 		<div class="texture" aria-hidden="true"></div>
-		<div class="seal">
-			<img src="../images/logo.webp" alt="Margarida e Gonçalo" width="132" height="160" />
-		</div>
 		<p class="invite-hint" id="inviteHint">Toca para abrir o convite</p>
 	</div>
 
-	<script>
-		const clip = document.getElementById('envelopeClip');
-		const hint = document.getElementById('inviteHint');
-		const hintText = hint.textContent;
-		let navTimer;
-
-		function goToSite() {
-			window.location.href = '/';
-		}
-
-		function handleActivate() {
-			if (clip.classList.contains('open')) return;
-			clip.classList.add('open');
-			hint.textContent = '';
-			// A aba já está praticamente invisível aos ~800ms; não vale a pena esperar mais
-			navTimer = setTimeout(goToSite, 800);
-		}
-
-		// Enquanto o convidado olha para o envelope, vai buscando o site,
-		// para que ao tocar a página seguinte já esteja em cache.
-		function warmUpSite() {
-			fetch('/', { credentials: 'same-origin' }).catch(() => {});
-			fetch('/styles.css').catch(() => {});
-			new Image().src = '/images/noivos/foto.webp';
-		}
-		window.addEventListener('load', () => {
-			if ('requestIdleCallback' in window) {
-				requestIdleCallback(warmUpSite, { timeout: 1000 });
-			} else {
-				setTimeout(warmUpSite, 200);
-			}
-		});
-
-		function closeEnvelope() {
-			clearTimeout(navTimer);
-			clip.classList.remove('open');
-			hint.textContent = hintText;
-		}
-
-		// Ao voltar atrás, o browser pode restaurar a página tal como estava
-		// (back-forward cache), com o envelope aberto. Fecha-o de novo.
-		window.addEventListener('pageshow', e => {
-			if (e.persisted) closeEnvelope();
-		});
-
-		clip.addEventListener('click', handleActivate);
-		clip.addEventListener('keydown', e => {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
-				handleActivate();
-			}
-		});
-	</script>
+	<script src="../invite.js?v=2"></script>
 </body>
 </html>

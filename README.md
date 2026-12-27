@@ -15,6 +15,8 @@ Também tem um convite em forma de envelope que se abre a tocar, porque um simpl
 ```
 index.html       → site principal
 invite/          → convite (o envelope)
+en/              → versão inglesa (site, convite e .ics), para os convidados de fora
+script.js        → lógica do site, partilhada pelas duas línguas (textos em TEXTOS)
 styles.css       → estilos do site principal
 invite.css       → estilos do convite
 images/          → fotos (já otimizadas, não voltes a meter uma de 6MB direta da câmara)
